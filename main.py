@@ -14,12 +14,12 @@ def calculate_speed(distance, time):
  
         speed = distance/time
         if not m.isfinite(speed):
-            return "Calculation is outside our numerical range."
+            return "Calculation is outside the numerical range."
         return f"Average speed: {speed:.2f} m/s"
     except OverflowError:
         return "Solution exceeded numerical limit."
     except ValueError:
-        return "Invalid Input. Please enter the numerical values."
+        return "Invalid input. Please enter numerical values."
 
 
 def calculate_acceleration(initial_velocity, final_velocity, time):
@@ -34,7 +34,7 @@ def calculate_acceleration(initial_velocity, final_velocity, time):
     
         acceleration = (final_velocity - initial_velocity)/time
         if not m.isfinite(acceleration):
-            return "Calculation is outside our numerical range."
+            return "Calculation is outside the numerical range."
         return f"Average acceleration: {acceleration:.2f} m/s\u00b2"
     except OverflowError:
         return "Solution exceeded numerical limit."
@@ -113,28 +113,33 @@ def handle_calculation(choice):
         display_result(result)
 
 
-choice = 0
-while choice != 5: 
-    try:
-        print("==================================")
-        print("          Physics Toolkit")  
-        print("==================================")
-        print("1. Calculate Average Speed")
-        print("2. Calculate Acceleration")
-        print("3. Calculate Kinetic Energy")
-        print("4. Calculate Potential Energy")
-        print("5. Exit")
+def main():
+    choice = 0
+    while choice != 5: 
+        try:
+            print("==================================")
+            print("          Physics Toolkit")  
+            print("==================================")
+            print("1. Calculate Average Speed")
+            print("2. Calculate Acceleration")
+            print("3. Calculate Kinetic Energy")
+            print("4. Calculate Potential Energy")
+            print("5. Exit")
  
-        choice = int(input("Enter your choice (1-5):"))
-    except ValueError:
-        print("Invalid input. Choice must be an integer (1-5)")
-        continue
+            choice = int(input("Enter your choice (1-5):"))
+        except ValueError:
+            print("Invalid input. Choice must be an integer (1-5)")
+            continue
     
-    if choice == 5:
-        print("Exiting...")
-    elif choice in (1,2,3,4):
-        handle_calculation(choice)
-    else:
-        print("Invalid input. Please enter the number 1-5.")
+        if choice == 5:
+            print("Exiting...")
+        elif choice in (1,2,3,4):
+            handle_calculation(choice)
+        else:
+            print("Invalid input. Please enter the number 1-5.")
+
+
+if __name__ == "__main__":
+    main()
 
  
