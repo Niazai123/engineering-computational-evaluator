@@ -18,9 +18,25 @@ This project is developed to practice Python programming, numerical computation,
 
 - Validates numerical inputs.
 - Rejects non-finite values such as `nan` and `inf`.
-- Prevents physically invalid inputs, such as negative distance and non-positive mass.
+- Enforces physical input constraints, including non-negative distance, positive mass, and positive time where applicable.
 - Handles invalid numerical input and overflow errors.
 - Checks calculation results for numerical validity.
+## Testing
+
+The project includes automated unit tests using Python's `unittest` framework.
+
+The test suite covers:
+- Normal calculation scenarios.
+- Invalid input handling.
+- Non-finite values (`nan` and `inf`).
+- Boundary conditions.
+- Numerical overflow.
+
+Run the tests using:
+
+```bash
+python -m unittest discover
+```
 
 ## Physics Formulas
 
@@ -49,7 +65,17 @@ Where:
 - **Python 3:** Core programming language.
 - **Math module:** Used for numerical validation and checking finite values.
 - **Command-Line Interface (CLI):** Provides an interactive menu for users.
+- **Unittest:** Used for automated testing.
+## Project Structure
 
+```text
+engineering-computational-evaluator/
+├── main.py
+├── tests/
+│   └── test_main.py
+├── README.md
+└── .gitignore
+```
 ## How to Run
 
 ### Prerequisites
@@ -105,7 +131,8 @@ Average speed: 5.00 m/s
 ## Future Improvements
 
 - Add more physics and engineering calculations.
-- Implement automated unit testing.
-- Improve the user interface.
-- Introduce modular code organization.
-- Explore scientific computing libraries.
+- Introduce NumPy for scientific computation.
+- Add visualization using Matplotlib.
+- Improve the command-line interface.
+- Expand numerical methods and computational capabilities.
+- Introduce modular code organization as the project grows.
