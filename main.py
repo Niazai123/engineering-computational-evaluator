@@ -1,12 +1,22 @@
 import math as m
 G = 9.81
 
+def validate_inputs(*values):
+    converted_values = []
+    for value in values:
+        try:
+            converted_value = float(value)
+        
+        except (ValueError, TypeError):
+            raise ValueError("Invalid input. Please enter numerical values.") from None
+        if not m.isfinite(converted_value):
+            raise ValueError("Input must be finite numbers.")
+        converted_values.append(converted_value)
+    return tuple(converted_values)
+
 def calculate_speed(distance, time):
     try:
-        distance = float(distance)
-        time = float(time)
-        if not m.isfinite(distance) or not m.isfinite(time):
-            return "Input must be finite numbers."
+        distance, time = validate_inputs(distance, time)
         if time <= 0:
             return "Time must be greater than zero."
         if distance < 0:
@@ -18,17 +28,13 @@ def calculate_speed(distance, time):
         return f"Average speed: {speed:.2f} m/s"
     except OverflowError:
         return "Solution exceeded numerical limit."
-    except ValueError:
-        return "Invalid input. Please enter numerical values."
+    except ValueError as e:
+        return str(e)
 
 
 def calculate_acceleration(initial_velocity, final_velocity, time):
     try:
-        initial_velocity = float(initial_velocity)
-        final_velocity = float(final_velocity)
-        time = float(time)
-        if not m.isfinite(initial_velocity) or not m.isfinite(final_velocity) or not m.isfinite(time):
-            return "Input must be finite numbers."
+        initial_velocity, final_velocity, time = validate_inputs(initial_velocity, final_velocity, time) 
         if time <= 0:
             return "Time must be greater than zero."
     
@@ -38,16 +44,13 @@ def calculate_acceleration(initial_velocity, final_velocity, time):
         return f"Average acceleration: {acceleration:.2f} m/s\u00b2"
     except OverflowError:
         return "Solution exceeded numerical limit."
-    except ValueError:
-        return "Invalid input. Please enter numerical values."
+    except ValueError as e:
+        return str(e)
 
 
 def calculate_kinetic_energy(mass, velocity):
     try:
-        mass = float(mass)
-        velocity = float(velocity)
-        if not m.isfinite(mass) or not m.isfinite(velocity):
-            return "Input must be finite numbers."
+        mass, velocity = validate_inputs(mass, velocity)
         if mass <= 0:
             return "Mass must be greater than zero."
     
@@ -57,28 +60,23 @@ def calculate_kinetic_energy(mass, velocity):
         return f"Kinetic Energy: {kinetic_energy:.2f} J"
     except OverflowError:
         return "Solution exceeded numerical limit."
-    except ValueError:
-        return "Invalid input. Please enter numerical values."
-
+    except ValueError as e:
+        return str(e)
 
 def calculate_potential_energy(mass, height):
     try:
-        mass = float(mass)
-        height = float(height)
-        if not m.isfinite(mass) or not m.isfinite(height):
-            return "Input must be finite numbers."
+        mass, height = validate_inputs(mass, height)
         if mass <= 0:
             return "Mass must be greater than zero."
   
         potential_energy = mass*G*height
         if not m.isfinite(potential_energy):
-            return "Calculation is outside our numerical range."
+            return "Calculation is outside the numerical range."
         return f"Potential energy: {potential_energy:.2f} J"
     except OverflowError:
         return "Solution exceeded numerical limit."
-    except ValueError:
-        return "Invalid input. Please enter numerical values."
-
+    except ValueError as e:
+        return str(e)
 
 def display_result(result):
     print(result)

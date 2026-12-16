@@ -106,7 +106,7 @@ class TestPhysicsToolkit(unittest.TestCase):
 
     def test_calculate_potential_energy_overflow(self):
         result = main.calculate_potential_energy(1e308, 1e308)
-        self.assertEqual(result,"Calculation is outside our numerical range.")
+        self.assertEqual(result,"Calculation is outside the numerical range.")
 
     def test_calculate_kinetic_energy_overflow_exception(self):
         result = main.calculate_kinetic_energy(1, 1e308)
@@ -115,6 +115,30 @@ class TestPhysicsToolkit(unittest.TestCase):
     def test_calculate_speed_overflow_exception(self):
         result = main.calculate_speed(1e308, 1e-308)
         self.assertEqual(result,"Calculation is outside the numerical range.")
+    
+    def test_calculate_acceleration_overflow(self):
+        result = main.calculate_acceleration(-1e308, 1e308, 1)
+        self.assertEqual(result,"Calculation is outside the numerical range.")
+    
+    def test_calculate_potential_energy_non_finite_result(self):
+        result = main.calculate_potential_energy(1e308, 1e308)
+        self.assertEqual(result,"Calculation is outside the numerical range.")
+
+    def test_calculate_speed_type_error(self):
+        result = main.calculate_speed(None, 10)
+        self.assertEqual(result, "Invalid input. Please enter numerical values.")
+
+    def test_calculate_acceleration_type_error(self):
+        result = main.calculate_acceleration(None, 10, 5)
+        self.assertEqual(result, "Invalid input. Please enter numerical values.")
+
+    def test_calculate_kinetic_energy_type_error(self):
+        result = main.calculate_kinetic_energy(None, 10)
+        self.assertEqual(result, "Invalid input. Please enter numerical values.")
+
+    def test_calculate_potential_energy_type_error(self):
+        result = main.calculate_potential_energy(None, 10)
+        self.assertEqual(result, "Invalid input. Please enter numerical values.")
 
 
 
